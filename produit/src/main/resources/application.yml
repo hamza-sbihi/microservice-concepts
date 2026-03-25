@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: product-service
+
+  config:
+    import: optional:configserver:http://config-server:8888  # use optional: if you want service to start even if config server is down
+
