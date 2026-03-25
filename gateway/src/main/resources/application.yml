@@ -1,27 +1,6 @@
-server:
-  port: 8080
-
 spring:
   application:
     name: gateway-service
 
-  cloud:
-    gateway:
-      routes:
-        - id: product-service
-          uri: lb://product-service
-          predicates:
-            - Path=/products
-            - Path=/products/**
-
-        - id: user-service
-          uri: lb://user-service
-          predicates:
-            - Path=/users
-            - Path=/users/**
-
-eureka:
-  client:
-    service-url:
-      defaultZone: http://discovery-server:8761/eureka
-
+  config:
+    import: "optional:configserver:http://config-server:8888"  # use optional: if you want service to start even if config server is down
