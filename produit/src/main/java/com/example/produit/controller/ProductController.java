@@ -1,5 +1,6 @@
 package com.example.produit.controller;
 
+import com.example.produit.DTO.UserDto;
 import com.example.produit.entity.Product;
 import com.example.produit.service.ProductService;
 import com.example.produit.service.UserClient;
@@ -35,10 +36,10 @@ public class ProductController {
         return service.getById(id);
     }
 
-    @GetMapping("/comm/{id}")
+    @GetMapping("/comm1/{id}")
     public Map getProduct(@PathVariable Long id) {
 
-        Map user = userClient.getUser(1L);
+        UserDto user = service.getMainUser(id);
 
         return Map.of(
                 "productId", id,
